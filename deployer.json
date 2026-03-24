@@ -1,0 +1,43 @@
+{
+  "name": "faviconer",
+  "steps": [
+    {
+      "name": "inc-version",
+      "type": {
+        "type": "version",
+        "command": "versionutil",
+        "params": []
+      }
+    },
+    {
+      "name": "get-version",
+      "type": {
+        "type": "version",
+        "command": "versionutil",
+        "params": [
+          "-s"
+        ]
+      }
+    },
+    {
+      "name": "build",
+      "type": {
+        "type": "execute",
+        "command": "dart",
+        "params": [
+          "compile","exe","bin/faviconer.dart","-o","faviconer.exe"
+        ]
+      }
+    },
+    {
+      "name": "deploy",
+      "type": {
+        "type": "execute",
+        "command": "copy",
+        "params": [
+          "/Y","faviconer.exe","\\util\\lee"
+        ]
+      }
+    }
+  ]
+}
