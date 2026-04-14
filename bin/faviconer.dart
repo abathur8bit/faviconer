@@ -10,6 +10,15 @@ const int _appleTouchIconSize = 180;
 const int _android192Size = 192;
 const int _android512Size = 512;
 
+bool get isCompiledExecutable {
+  final exe = Platform.resolvedExecutable.toLowerCase();
+  return !exe.endsWith('dart') && !exe.endsWith('dart.exe');
+}
+
+bool get isRunningFromDartRun => !isCompiledExecutable;
+
+String executable = 'faviconer';  //default to an executable
+
 void main(List<String> arguments) {
   final parser = ArgParser()
     ..addOption(
@@ -288,6 +297,9 @@ img.Color _parseBackground(String value) {
 }
 
 void _printUsage(ArgParser parser) {
+  if(isRunningFromDartRun) {
+    executable = "dart run bin/faviconer.dart";
+  }
   stdout.writeln('Generate favicon, app icons, and a web manifest.');
   stdout.writeln('Version $appVersion');
   stdout.writeln('');
@@ -296,19 +308,17 @@ void _printUsage(ArgParser parser) {
   stdout.writeln('Issues  : https://github.com/abathur8bit/faviconer/issues');
   stdout.writeln('');
   stdout.writeln(
-    'Usage: dart run bin/faviconer.dart --input <file> [options]',
+    'Usage: $executable --input <file> [options]',
   );
   stdout.writeln('');
   stdout.writeln(parser.usage);
   stdout.writeln('');
   stdout.writeln('Examples:');
   stdout.writeln(
-    '  dart run bin/faviconer.dart '
-        '--input logo.webp --output-dir build/icons --app-name "Bookmark Squirrel"',
+    '  $executable --input logo.webp --output-dir build/icons --app-name "Bookmark Squirrel"',
   );
   stdout.writeln(
-    '  dart run bin/faviconer.dart '
-        '--input logo.png --crop-square --background FFFFFF',
+    '  $executable --input logo.png --crop-square --background FFFFFF',
   );
 
   print("\nSuggested favicon entries in html:");
