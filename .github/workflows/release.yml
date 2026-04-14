@@ -19,15 +19,15 @@ jobs:
           - os: ubuntu-latest
             label: Linux
             target: linux-x64
-            binary_name: whtail
+            binary_name: faviconer
           - os: macos-latest
             label: macOS
             target: macos-x64
-            binary_name: whtail
+            binary_name: faviconer
           - os: windows-latest
             label: Windows
             target: windows-x64
-            binary_name: whtail.exe
+            binary_name: faviconer.exe
 
     steps:
       - name: Checkout
@@ -43,25 +43,25 @@ jobs:
         run: mkdir dist
 
       - name: Compile executable
-        run: dart compile exe bin/whtail.dart -o dist/${{ matrix.binary_name }}
+        run: dart compile exe bin/faviconer.dart -o dist/${{ matrix.binary_name }}
 
       - name: Package release asset (Linux/macOS)
         if: runner.os != 'Windows'
         run: |
           cd dist
-          zip ../whtail-${{ matrix.target }}.zip ${{ matrix.binary_name }}
+          zip ../faviconer-${{ matrix.target }}.zip ${{ matrix.binary_name }}
 
       - name: Package release asset (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          Compress-Archive -Path dist\${{ matrix.binary_name }} -DestinationPath whtail-${{ matrix.target }}.zip
+          Compress-Archive -Path dist\${{ matrix.binary_name }} -DestinationPath faviconer-${{ matrix.target }}.zip
 
       - name: Upload release asset
         uses: actions/upload-artifact@v4
         with:
           name: release-${{ matrix.target }}
-          path: whtail-${{ matrix.target }}.zip
+          path: faviconer-${{ matrix.target }}.zip
 
   release:
     name: Create GitHub release
