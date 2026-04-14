@@ -49,7 +49,7 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           mkdir package
-          cp dist/${{ matrix.binary_name }} README.md LICENSE THIRD-PARTY-NOTICES.txt package/
+          cp dist/${{ matrix.binary_name }} README.md LICENSE.txt THIRD-PARTY-NOTICES.txt package/
           cd package
           zip ../faviconer-${{ matrix.target }}.zip *
 
@@ -58,7 +58,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -Path package -ItemType Directory
-          Copy-Item -Path dist\${{ matrix.binary_name }}, README.md, LICENSE, THIRD-PARTY-NOTICES.txt -Destination package
+          Copy-Item -Path dist\${{ matrix.binary_name }}, README.md, LICENSE.txt, THIRD-PARTY-NOTICES.txt -Destination package
           Compress-Archive -Path package\* -DestinationPath faviconer-${{ matrix.target }}.zip
 
       - name: Upload release asset
