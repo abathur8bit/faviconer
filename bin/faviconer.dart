@@ -291,6 +291,10 @@ void _printUsage(ArgParser parser) {
   stdout.writeln('Generate favicon, app icons, and a web manifest.');
   stdout.writeln('Version $appVersion');
   stdout.writeln('');
+  stdout.writeln('Homepage: https://weatheredhiker.com/pages/faviconer.html');
+  stdout.writeln('Source  : https://github.com/abathur8bit/faviconer');
+  stdout.writeln('Issues  : https://github.com/abathur8bit/faviconer/issues');
+  stdout.writeln('');
   stdout.writeln(
     'Usage: dart run bin/faviconer.dart --input <file> [options]',
   );
