@@ -1,0 +1,11 @@
+THIRD-PARTY-NOTICES.txt
+
+faviconer includes third-party packages.
+
+Included packages:
+
+1. image
+   License: MIT
+   Copyright: Brendan Duncan
+   Package page: https://pub.dev/packages/image
+   License page: https://pub.dev/packages/image/license
