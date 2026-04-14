@@ -298,7 +298,7 @@ img.Color _parseBackground(String value) {
 
 void _printUsage(ArgParser parser) {
   if(isRunningFromDartRun) {
-    executable = "dart run bin/faviconer.dart";
+    executable = "dart run bin/faviconer.dart"; //running from dart, not an executable
   }
   stdout.writeln('Generate favicon, app icons, and a web manifest.');
   stdout.writeln('Version $appVersion');
@@ -315,7 +315,7 @@ void _printUsage(ArgParser parser) {
   stdout.writeln('');
   stdout.writeln('Examples:');
   stdout.writeln(
-    '  $executable --input logo.webp --output-dir build/icons --app-name "Bookmark Squirrel"',
+    '  $executable --input logo.webp --output-dir build/icons --app-name "Your app"',
   );
   stdout.writeln(
     '  $executable --input logo.png --crop-square --background FFFFFF',
